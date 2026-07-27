@@ -1,0 +1,22 @@
+## Visual Studio and .NET
+.vs/
+bin/
+obj/
+TestResults/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+artifacts/
+
+## Runtime data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+## OS and tooling
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
