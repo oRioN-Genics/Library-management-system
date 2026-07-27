@@ -1,0 +1,14 @@
+<UserControl x:Class="Sarasavi.Library.Desktop.Views.ReturnsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel><TextBlock Text="Book returns" Style="{StaticResource PageTitle}"/>
+        <StackPanel Orientation="Horizontal"><TextBox Width="260" Text="{Binding AccessionNumber}"/><Button Content="Find active loan" Command="{Binding FindCommand}" Style="{StaticResource ActionButton}"/></StackPanel>
+        <TextBlock Text="{Binding Message}" Style="{StaticResource Message}"/>
+        <GroupBox Header="Active loan" Margin="0,12" Padding="15"><Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions><Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+            <TextBlock Text="{Binding Details.Member, StringFormat=Member: {0}}"/><TextBlock Grid.Column="1" Text="{Binding Details.Title, StringFormat=Title: {0}}"/>
+            <TextBlock Grid.Row="1" Text="{Binding Details.LoanedAtUtc, StringFormat=Loaned: {0:g}}"/><TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Details.DueAtUtc, StringFormat=Due: {0:g}}"/>
+            <TextBlock Grid.Row="2" Foreground="#B33333" Text="{Binding Details.IsOverdue, StringFormat=Overdue: {0}}"/>
+        </Grid></GroupBox>
+        <TextBlock Text="Returned condition"/><ComboBox Width="240" HorizontalAlignment="Left" ItemsSource="{Binding Conditions}" SelectedItem="{Binding SelectedCondition}"/>
+        <TextBlock Text="Condition note (optional)"/><TextBox Height="70" TextWrapping="Wrap" AcceptsReturn="True" Text="{Binding ConditionNotes}"/>
+        <StackPanel Orientation="Horizontal"><Button Content="Cancel" Command="{Binding CancelCommand}" Style="{StaticResource ActionButton}"/><Button Content="Confirm return" Command="{Binding ConfirmCommand}" Style="{StaticResource ActionButton}"/></StackPanel>
+    </StackPanel>
+</UserControl>

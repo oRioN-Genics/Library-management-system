@@ -1,0 +1,37 @@
+<Window x:Class="Sarasavi.Library.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Sarasavi.Library.Desktop.ViewModels"
+        xmlns:views="clr-namespace:Sarasavi.Library.Desktop.Views"
+        Title="Sarasavi Library Management System" Width="1280" Height="720" MinWidth="1100" MinHeight="650"
+        WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:DashboardViewModel}"><views:DashboardView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CatalogueViewModel}"><views:CatalogueView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:BooksViewModel}"><views:BooksView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:MembersViewModel}"><views:MembersView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LoansViewModel}"><views:LoansView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReturnsViewModel}"><views:ReturnsView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReservationsViewModel}"><views:ReservationsView/></DataTemplate>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+        <Border Background="#17324D">
+            <DockPanel Margin="18">
+                <StackPanel DockPanel.Dock="Top">
+                    <TextBlock Text="SARASAVI" Foreground="White" FontSize="24" FontWeight="Bold"/>
+                    <TextBlock Text="Library Management" Foreground="#B9CAD8" Margin="0,0,0,26"/>
+                    <Button Content="Dashboard" Command="{Binding NavigateCommand}" CommandParameter="Dashboard"/>
+                    <Button Content="Catalogue" Command="{Binding NavigateCommand}" CommandParameter="Catalogue"/>
+                    <Button Content="Books" Command="{Binding NavigateCommand}" CommandParameter="Books"/>
+                    <Button Content="Members" Command="{Binding NavigateCommand}" CommandParameter="Members"/>
+                    <Button Content="Loans" Command="{Binding NavigateCommand}" CommandParameter="Loans"/>
+                    <Button Content="Returns" Command="{Binding NavigateCommand}" CommandParameter="Returns"/>
+                    <Button Content="Reservations" Command="{Binding NavigateCommand}" CommandParameter="Reservations"/>
+                </StackPanel>
+                <TextBlock DockPanel.Dock="Bottom" Text="Sarasavi Library Management System" Foreground="#8FA6B8" TextWrapping="Wrap"/>
+            </DockPanel>
+        </Border>
+        <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}" Margin="28"/>
+    </Grid>
+</Window>
