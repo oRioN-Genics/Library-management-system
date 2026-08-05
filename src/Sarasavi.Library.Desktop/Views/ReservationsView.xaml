@@ -1,9 +1,0 @@
-<UserControl x:Class="Sarasavi.Library.Desktop.Views.ReservationsView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-        <TextBlock Text="Reservations" Style="{StaticResource PageTitle}"/>
-        <StackPanel Grid.Row="1" Orientation="Horizontal"><StackPanel><TextBlock Text="Member user number"/><TextBox Width="210" Text="{Binding UserNumber}"/></StackPanel><StackPanel><TextBlock Text="Book number"/><TextBox Width="160" Text="{Binding BookNumber}"/></StackPanel><Button Content="Create reservation" Command="{Binding CreateCommand}" Style="{StaticResource ActionButton}" VerticalAlignment="Center"/></StackPanel>
-        <DockPanel Grid.Row="2"><TextBlock Text="{Binding Message}" Style="{StaticResource Message}"/><StackPanel DockPanel.Dock="Right" Orientation="Horizontal"><ComboBox Width="180" ItemsSource="{Binding Statuses}" SelectedItem="{Binding FilterStatus}"/><Button Content="Refresh / filter" Command="{Binding RefreshCommand}" Style="{StaticResource ActionButton}"/></StackPanel></DockPanel>
-        <DataGrid Grid.Row="3" ItemsSource="{Binding Reservations}" SelectedItem="{Binding SelectedReservation}"/>
-        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right"><Button Content="Cancel reservation" Command="{Binding CancelCommand}" Style="{StaticResource ActionButton}"/><Button Content="Mark fulfilled" Command="{Binding FulfillCommand}" Style="{StaticResource ActionButton}"/></StackPanel>
-    </Grid>
-</UserControl>
